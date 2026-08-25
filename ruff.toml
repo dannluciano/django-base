@@ -1,0 +1,87 @@
+target-version = "py312"
+line-length = 88
+src = ["base", "core", "{{project_name}}"]
+
+extend-exclude = [
+    ".git",
+    ".ruff_cache",
+    "assets",
+    "core/static/vendor",
+    "env",
+]
+
+[lint]
+select = [
+    "A",      # flake8-builtins
+    "ARG",    # flake8-unused-arguments
+    "B",      # flake8-bugbear
+    "BLE",    # flake8-blind-except
+    "C4",     # flake8-comprehensions
+    "C90",    # mccabe
+    "DJ",     # flake8-django
+    "DTZ",    # flake8-datetimez
+    "E",      # pycodestyle errors
+    "ERA",    # eradicate
+    "EXE",    # flake8-executable
+    "F",      # Pyflakes
+    "FLY",    # flynt
+    "G",      # flake8-logging-format
+    "I",      # isort
+    "ICN",    # flake8-import-conventions
+    "INP",    # flake8-no-pep420
+    "ISC",    # flake8-implicit-str-concat
+    "LOG",    # flake8-logging
+    "N",      # pep8-naming
+    "PERF",   # Perflint
+    "PIE",    # flake8-pie
+    "PL",     # Pylint
+    "PTH",    # flake8-use-pathlib
+    "RET",    # flake8-return
+    "RSE",    # flake8-raise
+    "RUF",    # Ruff-specific rules
+    "S",      # flake8-bandit
+    "SIM",    # flake8-simplify
+    "T20",    # flake8-print
+    "TID",    # flake8-tidy-imports
+    "TRY",    # tryceratops
+    "UP",     # pyupgrade
+    "W",      # pycodestyle warnings
+    "YTT",    # flake8-2020
+]
+ignore = [
+    "ISC001",  # Avoid conflicts with Ruff formatter.
+    "N999",    # This Django template keeps the literal {{project_name}} package.
+    "PLR0913", # Django callables often receive framework-driven arguments.
+    "PLR2004", # Magic-value checks are noisy in settings, forms, and tests.
+    "S101",    # Allow assert statements in tests and lightweight smoke checks.
+    "TRY003",  # Keep exception-message style out of the critical lint signal.
+]
+fixable = ["ALL"]
+unfixable = [
+    "ERA", # Avoid deleting commented code automatically.
+    "F401", # Avoid removing imports that may be part of Django autodiscovery.
+]
+
+[lint.mccabe]
+max-complexity = 6
+
+[lint.pylint]
+max-branches = 8
+max-returns = 6
+max-statements = 50
+
+[lint.per-file-ignores]
+"manage.py" = ["INP001", "PLC0415"]
+"gunicorn.conf.py" = ["INP001"]
+"**/migrations/*.py" = ["INP001"]
+"**/tests.py" = ["ARG001", "INP001"]
+"{{project_name}}/settings.py" = [
+    "S105", # Template/default secrets are expected in Django settings.
+    "S106",
+    "S107",
+]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
