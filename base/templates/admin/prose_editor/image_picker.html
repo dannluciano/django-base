@@ -1,0 +1,41 @@
+{% extends "admin/base_site.html" %}
+
+{% block title %}Enviar imagem{% endblock %}
+
+{% block content %}
+  <div id="content-main">
+    <h1>Enviar imagem</h1>
+
+    {% if error %}
+      <p class="errornote">{{ error }}</p>
+    {% elif image_url %}
+      <p>A imagem foi enviada. Esta janela será fechada.</p>
+      <p>Se a janela não fechar, copie a URL e insira-a no editor:</p>
+      <p id="image-url">{{ image_url }}</p>
+      {{ callback_num|json_script:"callback-num" }}
+      {{ image_url|json_script:"image-url-json" }}
+      <script>
+        const callbackNum = JSON.parse(document.getElementById("callback-num").textContent);
+        const imageUrl = JSON.parse(document.getElementById("image-url-json").textContent);
+        if (window.opener?.CKEDITOR?.tools?.callFunction) {
+          window.opener.CKEDITOR.tools.callFunction(callbackNum, imageUrl);
+          window.close();
+        }
+      </script>
+    {% else %}
+      <p>Selecione uma imagem JPEG, PNG, GIF ou WebP (até 10 MB).</p>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="form-row">
+          {{ form.image.errors }}
+          {{ form.image.label_tag }}
+          {{ form.image }}
+        </div>
+        <div class="submit-row">
+          <input type="submit" value="Enviar imagem" class="default">
+        </div>
+      </form>
+    {% endif %}
+  </div>
+{% endblock %}
