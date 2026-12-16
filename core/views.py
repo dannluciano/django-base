@@ -23,12 +23,12 @@ def with_template(view_func):
 
 
 @with_template
-def home(request):
+def home(_):
     return {"template": "core/home.html"}
 
 
 @with_template
-def about(request):
+def about(_):
     return {"template": "core/about.html"}
 
 
@@ -50,17 +50,12 @@ def contact(request):
             )
 
             return redirect(reverse("contact"))
-        else:
-            return {"template": "core/contact.html", "form": form}
-    else:
         return {"template": "core/contact.html", "form": form}
+    return {"template": "core/contact.html", "form": form}
 
 
 def signup(request):
-    if request.htmx:
-        base_template = "main.html"
-    else:
-        base_template = "base.html"
+    base_template = "main.html" if request.htmx else "base.html"
     if request.user.is_authenticated:
         return redirect(reverse("home"))
     if request.method == "POST":
@@ -70,13 +65,10 @@ def signup(request):
             if user is not None:
                 login(request, user)
                 return redirect(reverse("home"))
-            else:
-                return redirect(reverse("login"))
-        else:
-            form = UserCreationForm(request.POST)
-            context = {"base_template": base_template, "form": form}
-        return render(request, "core/signup.html", context)
-    else:
-        form = UserCreationForm()
+            return redirect(reverse("login"))
+        form = UserCreationForm(request.POST)
         context = {"base_template": base_template, "form": form}
         return render(request, "core/signup.html", context)
+    form = UserCreationForm()
+    context = {"base_template": base_template, "form": form}
+    return render(request, "core/signup.html", context)

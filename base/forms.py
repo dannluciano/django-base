@@ -10,7 +10,15 @@ from django_prose_editor.widgets import AdminProseEditorWidget
 class FlatPageForm(forms.ModelForm):
     class Meta:
         model = FlatPage
-        fields = "__all__"
+        fields = (
+            "url",
+            "title",
+            "enable_comments",
+            "registration_required",
+            "template_name",
+            "content",
+            "sites",
+        )
         widgets: ClassVar[dict[str, forms.Widget]] = {
             "content": AdminProseEditorWidget(
                 config={

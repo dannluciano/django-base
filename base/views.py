@@ -23,9 +23,7 @@ class ImageUploadForm(forms.Form):
             "WEBP": "webp",
         }
         if image_format not in extensions:
-            raise forms.ValidationError(
-                "Envie uma imagem JPEG, PNG, GIF ou WebP."
-            )
+            raise forms.ValidationError("Envie uma imagem JPEG, PNG, GIF ou WebP.")
         return image
 
 

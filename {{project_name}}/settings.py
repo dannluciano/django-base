@@ -318,8 +318,6 @@ MESSAGE_TAGS = {
 SITE_ID = 1
 
 if DEBUG:
-    # EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-
     INSTALLED_APPS += [
         "debug_toolbar",
     ]

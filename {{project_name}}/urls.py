@@ -15,11 +15,10 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 
+from base.views import prose_editor_image_picker
 from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
-
-from base.views import prose_editor_image_picker
 
 urlpatterns = [
     path("", include("core.urls")),

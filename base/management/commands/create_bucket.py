@@ -7,7 +7,7 @@ from django.core.management.base import BaseCommand
 class Command(BaseCommand):
     help = "Create the S3 bucket if it doesn't already exist."
 
-    def handle(self, *args, **options):
+    def handle(self):
         s3 = boto3.client(
             "s3",
             region_name="django-base",

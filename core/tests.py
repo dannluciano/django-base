@@ -43,7 +43,9 @@ class PublicPageTests(TestCase):
                 self.assertNotContains(response, "<!DOCTYPE html>")
 
     def test_contact_form_rejects_invalid_input_and_queues_valid_message(self):
-        response = self.client.post(reverse("contact"), {"sender_email": "not-an-email"})
+        response = self.client.post(
+            reverse("contact"), {"sender_email": "not-an-email"}
+        )
         self.assertEqual(response.status_code, 200)
         self.assertIn("sender_name", response.context["form"].errors)
         self.assertIn("sender_email", response.context["form"].errors)
@@ -105,9 +107,11 @@ class BrowserPageTests(StaticLiveServerTestCase):
                 htmx_requests = []
                 page.on(
                     "request",
-                    lambda request: htmx_requests.append(request)
-                    if request.headers.get("hx-request") == "true"
-                    else None,
+                    lambda request: (
+                        htmx_requests.append(request)
+                        if request.headers.get("hx-request") == "true"
+                        else None
+                    ),
                 )
                 browser_url = self.live_server_url.replace(
                     "0.0.0.0", socket.gethostname(), 1
@@ -115,9 +119,7 @@ class BrowserPageTests(StaticLiveServerTestCase):
                 page.goto(browser_url)
                 page.get_by_role("link", name="Sobre").click()
                 page.wait_for_url("**/about")
-                self.assertTrue(
-                    page.get_by_role("heading", name="Sobre").is_visible()
-                )
+                self.assertTrue(page.get_by_role("heading", name="Sobre").is_visible())
                 if javascript_enabled:
                     self.assertTrue(
                         htmx_requests, "The click should be handled by HTMX."
