@@ -19,8 +19,15 @@ from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 
+from base.views import prose_editor_image_picker
+
 urlpatterns = [
     path("", include("core.urls")),
+    path(
+        "admin/prose-editor/images/",
+        prose_editor_image_picker,
+        name="prose_editor_image_picker",
+    ),
     path("admin/", admin.site.urls),
     path("", include("django.contrib.flatpages.urls")),
 ]
