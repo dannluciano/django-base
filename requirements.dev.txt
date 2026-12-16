@@ -1,3 +1,4 @@
 -r requirements.txt
 django-watchfiles
 django-debug-toolbar
+playwright==1.66.0
