@@ -51,7 +51,7 @@ services:
       MP_SMTP_AUTH_ALLOW_INSECURE: 1
 
   minio:
-    image: minio/minio
+    image: pgsty/silo
     command: server /data --console-address ":9001"
     volumes:
       - data:/data
