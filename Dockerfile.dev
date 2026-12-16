@@ -5,7 +5,7 @@ ENV PYTHONUNBUFFERED=1
 ENV PORT=8000
 
 RUN apk update && \
-    apk add git gcc musl-dev libffi-dev
+    apk add git gcc musl-dev libffi-dev nodejs
 
 WORKDIR /app 
 
@@ -16,6 +16,8 @@ RUN pip3 install -r requirements.dev.txt --no-cache-dir
 COPY . . 
 
 RUN python3 manage.py collectstatic --no-input
+
+ENV PLAYWRIGHT_NODEJS_PATH=/usr/bin/node
 
 EXPOSE ${PORT}  
 

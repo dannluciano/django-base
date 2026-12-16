@@ -20,8 +20,28 @@ services:
     env_file:
       - .env
     depends_on:
-      - db
-      - minio
+      db:
+        condition: service_started
+      minio:
+        condition: service_started
+      playwright:
+        condition: service_healthy
+
+  playwright:
+    image: mcr.microsoft.com/playwright:v1.66.0-noble
+    init: true
+    command: npx -y playwright@1.66.0 run-server --port 3000 --host 0.0.0.0
+    expose:
+      - "3000"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "const net = require('node:net'); const socket = net.connect(3000, '127.0.0.1'); socket.on('connect', () => { socket.end(); process.exit(0); }); socket.on('error', () => process.exit(1));"
+      interval: 2s
+      timeout: 2s
+      retries: 15
 
   worker:
     build:
